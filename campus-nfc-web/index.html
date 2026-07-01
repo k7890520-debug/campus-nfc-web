@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新生校园导览</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="badge">NFC Campus Guide</div>
+      <h1>Campus Compass</h1>
+      <p>齐鲁工业大学长清校区 · 新生防迷路导览</p>
+    </div>
+
+    <div class="card">
+      <h2>打开新生校园导览小程序</h2>
+      <p class="desc">
+        当前账号暂不支持 NFC 直接拉起小程序，请通过下方小程序码进入。
+      </p>
+
+      <div class="qr-box">
+        <img src="qrcode.png" alt="新生校园导览小程序码" />
+      </div>
+
+      <div class="tips">
+        <p><strong>方法一：</strong>如果在微信中打开本页，长按二维码识别。</p>
+        <p><strong>方法二：</strong>如果在浏览器中打开，截图保存后进入微信扫一扫，从相册识别。</p>
+        <p><strong>方法三：</strong>让旁边同学用微信扫一扫本页二维码。</p>
+      </div>
+
+      <button onclick="copyTip()">复制提示文字</button>
+
+      <p id="copyStatus" class="copy-status"></p>
+    </div>
+
+    <div class="footer">
+      <p>触碰 NFC · 打开导览 · 快速找到宿舍 / 食堂 / 图书馆 / 教学楼</p>
+    </div>
+  </div>
+
+  <script>
+    function copyTip() {
+      const text = "请打开微信扫一扫，识别页面中的“新生校园导览”小程序码。";
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          document.getElementById("copyStatus").innerText = "提示文字已复制";
+        });
+      } else {
+        document.getElementById("copyStatus").innerText = "请手动截图后用微信识别二维码";
+      }
+    }
+  </script>
+</body>
+</html>
